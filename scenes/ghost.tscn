@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://qe4nipfkfhgb"]
+
+[ext_resource type="Script" path="res://scripts/ghost_ai.gd" id="1_ghost"]
+[ext_resource type="Script" path="res://scripts/ghost_fov.gd" id="2_fov"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.4
+height = 1.9
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+radius = 0.4
+height = 1.9
+
+[node name="Ghost" type="CharacterBody3D"]
+script = ExtResource("1_ghost")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("CapsuleMesh_1")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.5
+target_desired_distance = 0.5
+
+[node name="GhostFOV" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_fov")
+
+[node name="SearchTimer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true

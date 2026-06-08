@@ -1,0 +1,86 @@
+[gd_scene load_steps=7 format=3 uid="uid://bspax1qx2lwsb"]
+
+[ext_resource type="PackedScene" uid="uid://beqssrorcmtb3" path="res://scenes/player.tscn" id="1_scn_player"]
+[ext_resource type="PackedScene" uid="uid://qe4nipfkfhgb" path="res://scenes/ghost.tscn" id="2_scn_ghost"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_1"]
+vertices = PackedVector3Array(-11.5, 0.3, -11.5, -11.5, 0.3, 11.5, 11.5, 0.3, 11.5, 11.5, 0.3, -11.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(24, 0.2, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(24, 0.2, 24)
+
+[node name="Main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.433, 0.25, 0, 0.5, 0.866, -0.5, -0.75, 0.433, 0, 12, 0)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_1")
+
+[node name="Floor" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Floor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="PatrolPoint1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
+
+[node name="PatrolPoint2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 7)
+
+[node name="PatrolPoint3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -7)
+
+[node name="PatrolPoint4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -7)
+
+[node name="Player" parent="." instance=ExtResource("1_scn_player")]
+
+[node name="Ghost" parent="." instance=ExtResource("2_scn_ghost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
+patrol_waypoints = Array[NodePath]([NodePath("../PatrolPoint1"), NodePath("../PatrolPoint2"), NodePath("../PatrolPoint3"), NodePath("../PatrolPoint4")])
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="MenaceBar" type="ProgressBar" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -50.0
+offset_right = -10.0
+offset_bottom = -10.0
+max_value = 150.0
+
+[node name="PhaseLabel" type="Label" parent="HUD"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 38.0
+text = "CALM"
+
+[node name="InventoryLabel" type="Label" parent="HUD"]
+offset_left = 10.0
+offset_top = 42.0
+offset_right = 200.0
+offset_bottom = 70.0
+text = "Na:[ ]  Cl:[ ]"
+
+[node name="GhostStateLabel" type="Label" parent="HUD"]
+offset_left = 10.0
+offset_top = 74.0
+offset_right = 200.0
+offset_bottom = 102.0
+text = "Ghost: PATROL"
